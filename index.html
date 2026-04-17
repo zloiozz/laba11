@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Лабораторна робота 11</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+// завдання1
+function confirmLink() {
+    return confirm("Перейти за посиланням?");
+}
+
+// завдання2
+function loadFrame(url) {
+    document.getElementById("FrameTask1").src = url;
+}
+
+// завдання3
+function loadByScreen() {
+    let width = screen.width;
+    let height = screen.height;
+
+    if (width < 768) {
+        alert("Мобільна версія сайту");
+    }
+    else if (width < 1200) {
+        alert("Планшет / середній екран");
+    }
+    else {
+        alert("Десктоп версія");
+    }
+}
+// завдання4
+function startClock() {
+    setInterval(() => {
+        document.getElementById("clock").innerHTML =
+            new Date().toLocaleTimeString();
+    }, 1000);
+}
+
+//завдання5
+function checkBrowser() {
+    let userAgent = navigator.userAgent;
+
+    if (userAgent.includes("Edg")) {
+        alert("Microsoft Edge");
+    }
+    else if (userAgent.includes("Chrome")) {
+        alert("Google Chrome");
+    }
+    else {
+        alert("Інший браузер");
+    }
+}
+
+//завдання6
+function validateForm() {
+    let name = document.querySelector(".nameInput").value;
+
+    if (name === "") {
+        alert("Введіть ім'я!");
+        return false;
+    }
+
+    alert("Форма заповнена правильно!");
+    return false; //щоб не перезавантажувалось
+}
+
+//завдання7
+function loadPage(url) {
+    document.getElementById("FrameTask7").src = url;
+}
+
+function clearFrame() {
+    document.getElementById("FrameTask7").src = "";
+}
+
+function reloadFrame() {
+    let frame = document.getElementById("FrameTask7");
+    frame.src = frame.src;
+}
+//завдання8
+function changeText() {
+    document.getElementById("eventText").innerHTML = "Курсор наведено!";
+    document.getElementById("eventText").style.color = "purple";
+    document.getElementById("eventText").style.fontSize = "24px";
+}
+
+function resetText() {
+    document.getElementById("eventText").innerHTML = "Наведи курсор";
+    document.getElementById("eventText").style.color = " #333";
+    document.getElementById("eventText").style.fontSize = "18px";
+}
+
+function focusInput(el) {
+    el.style.border = "3px solid green";
+    el.style.background = "#e6ffe6";
+}
+
+function blurInput(el) {
+    el.style.border = "1px solid gray";
+    el.style.background = "white";
+}
+
+//завдання9
+function changeImage() {
+    document.getElementById("myImg").src =
+        "img2 (2).jpg";
+}
+
+function resetImage() {
+    document.getElementById("myImg").src =
+        "";
+}
+
+function enlargeImage() {
+    document.getElementById("myImg").style.width = "300px";
+}
+
+function normalImage() {
+    document.getElementById("myImg").style.width = "200px";
+}
+</script>
+
+</head>
+
+<body onload="checkBrowser(); startClock(); loadByScreen();"> 
+
+<div class="container">
+
+<h1> Лабораторна робота №11 </h1>
+
+<div class="section">
+<h3> Посилання</h3>
+<a href="https://www.youtube.com" onclick="return confirm('Перейти за посиланням?')">Перейти на YouTube</a>
+</div>
+
+<div class="section">
+    <h3>Фрейм</h3>
+
+    <button onclick="loadFrame('https://example.com')">
+        Зразок
+    </button>
+
+    <button onclick="loadFrame('https://www.wikipedia.org')">
+        Вікіпедія
+    </button>
+    <br><br>
+    <iframe id="FrameTask1" width="100%" height="250"></iframe>
+</div>
+
+<div class="section">
+<h3> Годинник</h3>
+<div class="clock-box">
+    <div id="clock"></div>
+</div>
+</div>
+
+<div class="section">
+<h3> Форма</h3>
+<form onsubmit="return validateForm()">
+    <input type="text" class="nameInput" placeholder="Введіть ваше ім'я">
+    <br>
+    <button type="submit">Надіслати</button>
+</form>
+</div>
+
+<div class="section">
+    <h3>Керування фреймом</h3>
+
+    <button onclick="loadPage('https://www.wikipedia.org')">Wikipedia</button>
+    <button onclick="loadPage('https://example.com')">Зразок</button>
+
+    <button onclick="reloadFrame()">Перезавантажити</button>
+    <button onclick="clearFrame()">Очистити</button>
+
+    <br><br>
+
+    <iframe id="FrameTask7" width="100%" height="250"></iframe>
+</div>
+
+<div class="section">
+    <h3 id="eventText">Наведи курсор</h3>
+
+    <button 
+        onmouseover="changeText()" 
+        onmouseout="resetText()">
+        Наведи на мене
+    </button>
+</div>
+
+<div class="section">
+    <h3>Поле вводу</h3>
+
+    <input 
+        type="text"
+        placeholder="Клікни сюди"
+        onfocus="focusInput(this)"
+        onblur="blurInput(this)">
+</div>
+
+<div class="section">
+    <h3>Графічний об’єкт</h3>
+
+    <img id="myImg" src="img1.jpg" width="200">
+
+    <br><br>
+
+    <button onclick="changeImage()">Змінити картинку</button>
+    <button onclick="resetImage()">Скинути</button>
+    <button onclick="enlargeImage()">Збільшити</button>
+    <button onclick="normalImage()">Звичайний розмір</button>
+</div>
+
+</div>
+
+</body>
+</html>
